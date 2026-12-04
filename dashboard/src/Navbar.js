@@ -11,8 +11,8 @@ function Navbar() {
                 <div className="p-1">
                     <a className="navbar-brand" href="http://localhost:3000">
                         <img
-                            src="media/images/logo.svg"
-                            alt="Zerodha Logo"
+                            src="media/images/logo.png"
+                            alt="DhanCore Logo"
                             style={{ width: "25%" }}
                         ></img>
                     </a>

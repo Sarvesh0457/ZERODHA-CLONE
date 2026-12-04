@@ -35,8 +35,8 @@ function Navbar() {
       <div className="container p-1">
         <Link className="navbar-brand" to="/">
           <img
-            src="media/images/logo.svg"
-            alt="Zerodha Logo"
+            src="media/images/logo.png"
+            alt="DhanCore Logo"
             style={{ width: "25%" }}
           ></img>
         </Link>
@@ -68,18 +68,8 @@ function Navbar() {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link active" to="/Product">
-                  Product
-                </Link>
-              </li>
-              <li className="nav-item">
                 <Link className="nav-link active" to="/Pricing">
                   Pricing
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link active" to="/Support">
-                  Support
                 </Link>
               </li>
               <li className="nav-item">

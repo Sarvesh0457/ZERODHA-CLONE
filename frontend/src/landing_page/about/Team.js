@@ -1,8 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 function Team() {
-    return ( 
+    return (
         <>
             <div className='container'>
                 <div className='row p-3 mb-5 border-top'>
@@ -10,17 +9,23 @@ function Team() {
                 </div>
                 <div className='row p-3 mb-5'>
                     <div className='col-6 text-center'>
-                        <img src='./media/images/nithinKamath.jpg' alt='nithin' style={{borderRadius:"100%",width:"50%"}}></img>
-                        <h4 className='mt-5'>Nithin Kamath</h4>
-                        <h6>Founder, CEO</h6>
+                        <div
+                            className='d-flex align-items-center justify-content-center mx-auto bg-primary text-white fw-bold'
+                            style={{ borderRadius: "100%", width: "200px", height: "200px", fontSize: "5rem" }}
+                        >
+                            S
+                        </div>
+                        <h4 className='mt-5'>Sarvesh</h4>
+                        <h6>Creator &amp; Full-Stack Developer</h6>
                     </div>
                     <div className='col-6'>
                         <p>
-                            Nithin bootstrapped and founded Zerodha in 2010 to overcome the hurdles he faced during his decade long stint as a trader. Today, Zerodha has changed the landscape of the Indian broking industry.
+                            Sarvesh designed and built DhanCore from scratch as a full-stack project, covering the landing site, the trading dashboard and the backend API.
                         </p>
-                        <p>He is a member of the SEBI Secondary Market Advisory Committee (SMAC) and the Market Data Advisory Committee (MDAC).</p>
-                        <p>Playing basketball is his zen.</p>
-                        <p>Connect on <Link to='/Abc'>Homepage</Link> / <Link to='/Abc'>TradingQnA</Link> / <Link to='/Abc'>Twitter</Link></p>
+                        <p>The project uses React, Node.js, Express and MongoDB, with JWT-based authentication shared across apps.</p>
+                        <p>
+                            Connect on <a href='https://github.com/Sarvesh0457' target='_blank' rel='noopener noreferrer'>GitHub</a>
+                        </p>
                     </div>
                 </div>
             </div>

@@ -6,14 +6,14 @@ function Education() {
         <div className='container p-5 my-4'>
             <div className='row'>
                 <div className='col-6 '>
-                    <img src='media/images/education.svg' alt='Varsity' style={{width:"85%"}}></img>
+                    <img src='media/images/education.svg' alt='DhanCore Learn' style={{width:"85%"}}></img>
                 </div>
                 <div className='col-6'>
                     <h1 className='mb-5'>Free and open market education</h1>
-                    <p>Varsity, the largest online stock market education book in the world covering everything from the basics to advance trading.</p>
-                    <Link to='/Abc'>Versity &#8594;</Link>
-                    <p className='mt-5'>TradingQ&A, the most active trading and investment community in India for your market related queries</p>
-                    <Link to='/Abc'>TradingQ&A &#8594;</Link>
+                    <p>DhanCore Learn: free lessons on the stock market, from the basics to advanced trading.</p>
+                    <Link to='/Abc'>DhanCore Learn &#8594;</Link>
+                    <p className='mt-5'>DhanCore Community: ask questions and talk about markets with other investors.</p>
+                    <Link to='/Abc'>DhanCore Community &#8594;</Link>
                 </div>
             </div>
         </div>

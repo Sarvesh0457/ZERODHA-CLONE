@@ -13,7 +13,7 @@ const Menu = () => {
 
   
 
-    const {user, setUser} = useContext(AuthContext);
+    const { setUser} = useContext(AuthContext);
     const [cookies, removeCookie] = useCookies([]);
     const Logout = async () => {
           try{
@@ -35,7 +35,6 @@ const Menu = () => {
 
   return (
     <div className="menu-container">
-      <img src="logo.png" style={{ width: "50px" }} alt="logo" />
       <div className="menus"> 
         <ul>
           <li>

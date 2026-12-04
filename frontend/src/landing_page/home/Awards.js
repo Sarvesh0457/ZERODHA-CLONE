@@ -8,8 +8,8 @@ function Awards() {
                     <img src='./media/images/largestBroker.svg' alt='Largest-Broker' ></img>
                 </div>
                 <div className='col-6 p-5 mt-3'>
-                    <h1>Largest stock broker in India</h1>
-                    <p className='mb-5'>2+ million Zerodha clients contribute to over 15% of all retail order volumes in India daily by trading and investing in:</p>
+                    <h1>One platform for every investment</h1>
+                    <p className='mb-5'>With DhanCore you can track, trade and invest across:</p>
                     <div className='row'>
                         <div className='col-6'>
                             <ul className='d-grid row-gap-3'>
