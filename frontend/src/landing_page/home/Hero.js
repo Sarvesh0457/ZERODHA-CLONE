@@ -8,10 +8,10 @@ function Hero() {
     return ( 
         <div className='container p-4 my-3'>
             <div className='row text-center'>
-                <img src='Media/Images/homeHero.png' alt='Hero-Image' className='mb-3' />
-                <h1 className='mt-5'>Invest in everything</h1>
-                <p>Online platform to invest in stocks, derivatives, mutual funds, and more</p>
-                {!user ? (<Link to="/Signup"><button style={{width:"15%", margin:"0 auto"}} type='button' className='btn btn-primary p-2 fs-5 mb-5'>Sign up Now</button></Link>) : (<></>)}
+                <img src='Media/Images/dashboardPreview.png' alt='DhanCore dashboard preview' className='dc-preview mx-auto mb-3' style={{width:"85%", padding:0}} />
+                <h1 className='mt-5 fw-bold'>Invest in everything</h1>
+                <p className='text-muted fs-5 mb-4'>Online platform to invest in stocks, derivatives, mutual funds, and more</p>
+                {!user ? (<Link to="/Signup"><button type='button' className='btn btn-primary cta-btn px-4 py-2 fs-5 mb-5'>Sign up now</button></Link>) : (<></>)}
             </div>
         </div>
      );

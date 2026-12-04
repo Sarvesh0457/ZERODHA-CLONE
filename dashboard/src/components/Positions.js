@@ -9,7 +9,6 @@ const Positions = () => {
 
   useEffect(() => {
     axios.get("/allPositions").then((res) => {
-      console.log(res.data);
       setAllPostions(res.data);
     });
   }, []);

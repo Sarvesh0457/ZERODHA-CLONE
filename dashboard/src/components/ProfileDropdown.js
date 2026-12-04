@@ -1,6 +1,8 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useContext } from "react";
+import AuthContext from "../Context/AuthContext";
 
 function ProfileDropdown({ onLogout }) {
+  const { user } = useContext(AuthContext);
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef();
 
@@ -22,7 +24,9 @@ function ProfileDropdown({ onLogout }) {
 
   return (
     <div className="profile" ref={dropdownRef}>
-      <div className="avatar" onClick={toggleDropdown}>User</div>
+      <div className="avatar" onClick={toggleDropdown} title={user || "Profile"}>
+        {(user || "U").charAt(0).toUpperCase()}
+      </div>
 
       {open && (
         <div className="profile-dropdown">

@@ -6,7 +6,7 @@ function Education() {
         <div className='container p-5 my-4'>
             <div className='row'>
                 <div className='col-6 '>
-                    <img src='Media/Images/education.svg' alt='DhanCore Learn' style={{width:"85%"}}></img>
+                    <div className='d-flex align-items-center justify-content-center mx-auto rounded-circle' style={{width:"320px", height:"320px", background:"#eff6ff"}}><i className='fa-solid fa-graduation-cap' style={{fontSize:"8rem", color:"#2563eb"}}></i></div>
                 </div>
                 <div className='col-6'>
                     <h1 className='mb-5'>Free and open market education</h1>

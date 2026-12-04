@@ -2,10 +2,10 @@ import React from 'react';
 
 function Hero() {
     return ( 
-        <div className='cotainer'>
+        <div className='container'>
             <div className='row p-5 mt-5 text-center'>
-                <h1>Pricing</h1>
-                <p className='text-muted mt-3'>Free equity investments and flat &#8377;20 traday and F&O trades</p>
+                <h1 className='fw-bold'>Pricing</h1>
+                <p className='text-muted mt-3'>Free equity investments and flat &#8377;20 intraday and F&O trades</p>
             </div>
             <div className='row p-5 m-5 border-top text-center'>
                 <div className='col-4'>

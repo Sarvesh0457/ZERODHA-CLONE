@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useContext } from "react";
+import AuthContext from "../Context/AuthContext";
 
 const Summary = () => {
+  const { user } = useContext(AuthContext);
+
   return (
     <>
       <div className="username">
-        <h6>Hi, User!</h6>
+        <h6>Hi, {user || "there"}! 👋</h6>
         <hr className="divider" />
       </div>
 

@@ -3,14 +3,14 @@ import { Link } from "react-router-dom";
 
 function Footer() {
   return (
-    <footer className="border-top" style={{backgroundColor:"rgb(250,250,250"}}>
-    <div className="container mt-5" style={{width:"100%"}}>
+    <footer className="border-top dc-footer">
+    <div className="container pt-4 pb-4">
       <div className="row mt-5">
         <div className="col-4">
           <img
             src="Media/Images/logo.png"
             alt="DhanCore Logo"
-            style={{ width: "45%", marginLeft: "-3%" }}
+            style={{ height: "32px", width: "auto" }}
           ></img>
           <p>
             &copy; 2026 DhanCore. <br />
@@ -89,7 +89,7 @@ function Footer() {
           <br />
           <Link to='/Abc'>Economic calendar</Link>
           <br />
-          <Link to='/Abc'>ZCalculators</Link>
+          <Link to='/Abc'>Calculators</Link>
           <br />
           <Link to='/Abc'>Markets</Link>
           <br />

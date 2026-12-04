@@ -4,8 +4,8 @@ function Awards() {
     return ( 
         <div className='container my-3 py-3'>
             <div className='row'>
-                <div className='col-6 p-5'>
-                    <img src='./Media/Images/largestBroker.svg' alt='Largest-Broker' ></img>
+                <div className='col-6 p-5 d-flex align-items-center'>
+                    <img src='./Media/Images/holdingsPreview.png' alt='DhanCore holdings view' className='dc-preview' style={{width:"100%"}} />
                 </div>
                 <div className='col-6 p-5 mt-3'>
                     <h1>One platform for every investment</h1>
@@ -26,7 +26,7 @@ function Awards() {
                             </ul>
                         </div>
                     </div>
-                    <img src='Media/Images/pressLogos.png' alt='Press-Logos' style={{width:"90%"}} ></img>
+                    
                 </div>
             </div>
         </div>

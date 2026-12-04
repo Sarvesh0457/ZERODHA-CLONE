@@ -9,7 +9,6 @@ const Holdings = () => {
 
   useEffect(() => {
     axios.get("/allHoldings").then((res) => {
-      console.log(res.data);
       setAllHoldings(res.data);
     });
   }, []);
@@ -23,7 +22,8 @@ const Holdings = () => {
       {
         label: "Stock Price",
         data: allHoldings.map((stock) => stock.price),
-        backgroundColor: "rgba(255, 99, 132, 0.5)",
+        backgroundColor: "rgba(37, 99, 235, 0.7)",
+        borderRadius: 6,
       },
     ],
   };
@@ -43,6 +43,12 @@ const Holdings = () => {
   //     },
   //   ],
   // };
+
+  const fmt = (n) => n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const totalInvestment = allHoldings.reduce((sum, s) => sum + s.avg * s.qty, 0);
+  const currentValue = allHoldings.reduce((sum, s) => sum + s.price * s.qty, 0);
+  const pnl = currentValue - totalInvestment;
+  const pnlPercent = totalInvestment ? (pnl / totalInvestment) * 100 : 0;
 
   return (
     <>
@@ -91,19 +97,17 @@ const Holdings = () => {
 
       <div className="row">
         <div className="col">
-          <h5>
-            29,875.<span>55</span>{" "}
-          </h5>
+          <h5>{fmt(totalInvestment)}</h5>
           <p>Total investment</p>
         </div>
         <div className="col">
-          <h5>
-            31,428.<span>95</span>{" "}
-          </h5>
+          <h5>{fmt(currentValue)}</h5>
           <p>Current value</p>
         </div>
         <div className="col">
-          <h5>1,553.40 (+5.20%)</h5>
+          <h5 style={{ color: pnl >= 0 ? "rgb(22, 163, 74)" : "rgb(220, 38, 38)" }}>
+            {pnl >= 0 ? "+" : ""}{fmt(pnl)} ({pnl >= 0 ? "+" : ""}{pnlPercent.toFixed(2)}%)
+          </h5>
           <p>P&L</p>
         </div>
       </div>
