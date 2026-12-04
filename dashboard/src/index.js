@@ -18,7 +18,7 @@ root.render(
   <React.StrictMode>
     <CookiesProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter basename="/dashboard">
           <Routes>
             <Route path="/*" element={<ProtectedRoute><Home /></ProtectedRoute>} />
           </Routes>
