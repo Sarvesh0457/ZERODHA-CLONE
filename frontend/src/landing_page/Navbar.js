@@ -13,11 +13,7 @@ function Navbar() {
 
   const Logout = async () => {
     try{
-      await axios.post(
-        "http://localhost:3002/logout",
-        {},
-        { withCredentials: true }
-      );
+      await axios.post("/logout");
 
       removeCookie("token", { path: "/" });
       setUser(null); // clear context user
@@ -35,7 +31,7 @@ function Navbar() {
       <div className="container p-1">
         <Link className="navbar-brand" to="/">
           <img
-            src="media/images/logo.png"
+            src="Media/Images/logo.png"
             alt="DhanCore Logo"
             style={{ width: "25%" }}
           ></img>
@@ -73,7 +69,7 @@ function Navbar() {
                 </Link>
               </li>
               <li className="nav-item">
-                  <a href="http://localhost:3001" className="nav-link active">
+                  <a href="/dashboard" className="nav-link active">
                     Dashboard
                   </a>
               </li>

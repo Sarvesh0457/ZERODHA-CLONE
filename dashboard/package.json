@@ -2,6 +2,7 @@
   "name": "dashboard",
   "version": "0.1.0",
   "private": true,
+  "homepage": "/dashboard",
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -13,6 +14,7 @@
     "axios": "^1.13.4",
     "bootstrap": "^5.3.8",
     "chart.js": "^4.5.1",
+    "dotenv": "^17.3.1",
     "react": "^19.2.4",
     "react-chartjs-2": "^5.3.1",
     "react-cookie": "^8.0.1",

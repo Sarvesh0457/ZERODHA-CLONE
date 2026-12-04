@@ -8,7 +8,7 @@ function Footer() {
       <div className="row mt-5">
         <div className="col-4">
           <img
-            src="media/images/logo.png"
+            src="Media/Images/logo.png"
             alt="DhanCore Logo"
             style={{ width: "45%", marginLeft: "-3%" }}
           ></img>

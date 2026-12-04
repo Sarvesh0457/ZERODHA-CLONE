@@ -9,9 +9,9 @@ function Navbar() {
             style={{ backgroundColor: "#FFF" }}
             >
                 <div className="p-1">
-                    <a className="navbar-brand" href="http://localhost:3000">
+                    <a className="navbar-brand" href="/">
                         <img
-                            src="media/images/logo.png"
+                            src="Media/Images/logo.png"
                             alt="DhanCore Logo"
                             style={{ width: "25%" }}
                         ></img>

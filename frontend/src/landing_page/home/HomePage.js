@@ -21,18 +21,12 @@ function HomePage() {
 
     const navigate = useNavigate();
     const [cookies, removeCookie] = useCookies([]);
-    // const [username, setUsername] = useState("");
     useEffect(() => {
         const verifyCookie = async () => {
             try {
-                const { data } = await axios.post(
-                    "http://localhost:3002/verify",
-                    {},
-                    { withCredentials: true }
-                );
+                const { data } = await axios.post("/verify");
                 const { status, user } = data;
                 setUser(user);
-                // setUsername(user);
                 if (status) {
                     toast(`Hello ${user}`, { position: "top-right" });
                 } else {
