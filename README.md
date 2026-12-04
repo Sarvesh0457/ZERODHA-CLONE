@@ -32,13 +32,13 @@ DhanCore copies the main user journey of a modern Indian stock broker like Zerod
 2. After logging in, the user is sent to a separate **trading dashboard**.
 3. In the dashboard, the user can view their **portfolio**, check **holdings and positions**, see **charts**, and place **buy/sell orders** from a watchlist.
 
-The project is made of **three separate applications** that work together, much like a real product team would split a frontend site, a web app, and an API:
+The project is made of **three applications** that work together, much like a real product team would split a marketing site, a web app, and an API. In production, the Express server serves all three from **one URL**:
 
-| App | What it is | Port |
+| App | What it is | Served at |
 |---|---|---|
-| `frontend/` | Public landing site: home, about, pricing, signup, and login | `3000` |
-| `dashboard/` | Logged-in trading dashboard (protected) | `3001` |
-| `Backend/` | REST API with authentication and the database | `3002` |
+| `frontend/` | Public landing site: home, about, pricing, signup, and login | `/` |
+| `dashboard/` | Logged-in trading dashboard (protected) | `/dashboard` |
+| `Backend/` | REST API with authentication and the database | API routes like `/login`, `/verify` |
 
 > **In short:** a full-stack trading platform clone with authentication shared across apps, a REST API, MongoDB storage, and data visualisation.
 
@@ -72,7 +72,7 @@ The project is made of **three separate applications** that work together, much 
 - **JWT tokens** stored in **`httpOnly` cookies**, so browser JavaScript cannot read them
 - Tokens expire after **3 days**
 - A `/verify` endpoint lets **both React apps share one login session**
-- **CORS** allows only the frontend and dashboard origins, with credentials enabled
+- Both apps are served from the **same origin**, so the auth cookie works across them without extra setup
 
 ### 📊 Trading Dashboard (`dashboard`)
 - **Protected routes**: users who are not logged in are sent back to signup
@@ -93,7 +93,7 @@ The project is made of **three separate applications** that work together, much 
 | **Dashboard** | React 19, Material UI (MUI) v7, Chart.js + react-chartjs-2, Context API |
 | **Backend** | Node.js, Express 5, Mongoose, JSON Web Token, bcryptjs, cookie-parser, CORS, dotenv |
 | **Database** | MongoDB (Atlas or local) |
-| **Tooling** | Create React App, Nodemon, Jest + React Testing Library |
+| **Tooling** | Create React App, Jest + React Testing Library |
 
 ---
 
@@ -101,16 +101,18 @@ The project is made of **three separate applications** that work together, much 
 
 ```
 ┌──────────────────────┐        ┌──────────────────────┐
-│  Landing Site (3000) │        │   Dashboard (3001)   │
-│  React + Bootstrap   │        │  React + MUI + Charts│
-│                      │        │                      │
-│  Signup / Login ─────┼──┐  ┌──┼── ProtectedRoute     │
-└──────────────────────┘  │  │  └──────────────────────┘
+│  Landing Site  (/)   │        │ Dashboard (/dashboard)│
+│  React + Bootstrap   │        │  React + MUI + Charts │
+│                      │        │                       │
+│  Signup / Login ─────┼──┐  ┌──┼── ProtectedRoute      │
+└──────────────────────┘  │  │  └───────────────────────┘
                           │  │
             httpOnly JWT cookie (sent with every request)
                           │  │
                     ┌─────▼──▼─────────────┐
-                    │  Express API (3002)  │
+                    │    Express server    │
+                    │  serves both builds  │
+                    │  + REST API:         │
                     │  /signup  /login     │
                     │  /verify  /logout    │
                     │  /allHoldings ...    │
@@ -141,7 +143,8 @@ Zerodha-Clone/
 │   ├── Model/            # Mongoose models (User, Holding, Position, Order)
 │   ├── Schemas/          # Mongoose schemas
 │   ├── Routes/           # Auth routes
-│   ├── Util/             # JWT token generator
+│   ├── util/             # JWT token generator
+│   ├── public/           # Production builds of frontend + dashboard (served by Express)
 │   └── index.js          # Express app entry point
 │
 ├── frontend/
@@ -180,34 +183,44 @@ cp .env.example .env     # then fill in your values
 npm start                # runs on http://localhost:3002
 ```
 
+The backend already contains production builds of both React apps in `Backend/public/`, so you can open **http://localhost:3002** straight away and use the whole app. Steps 3 and 4 are only needed if you want to change the React code with live reloading.
+
 `.env` variables:
 
 | Variable | Description |
 |---|---|
-| `PORT` | API port (default `3002`) |
+| `PORT` | Server port, e.g. `3002` (required) |
 | `MONGO_URL` | MongoDB connection string |
 | `TOKEN_KEY` | Secret used to sign JWTs (use a long random string) |
-| `FRONTEND` | Landing site URL, e.g. `http://localhost:3000` |
-| `DASHBOARD` | Dashboard URL, e.g. `http://localhost:3001` |
 
-### 3. Start the landing site
+### 3. (Optional) Run the landing site in development mode
 ```bash
 cd frontend
 npm install
-npm start                # runs on http://localhost:3000
+npm start                # http://localhost:3000, API calls are proxied to :3002
 ```
 
-### 4. Start the dashboard
+### 4. (Optional) Run the dashboard in development mode
 ```bash
 cd dashboard
 npm install
-# The dashboard must run on port 3001
 PORT=3001 npm start              # macOS / Linux / Git Bash
 # $env:PORT=3001; npm start      # Windows PowerShell
+# Opens at http://localhost:3001/dashboard
 ```
 
 ### 5. Try it out
-Open **http://localhost:3000**, create an account, and you will be redirected to the dashboard. 🎉
+Open **http://localhost:3002**, create an account, and you will be redirected to the dashboard. 🎉
+
+### 6. Update the production build
+After changing React code, rebuild both apps and copy them into the backend:
+```bash
+cd frontend  && npm run build && cd ..
+cd dashboard && npm run build && cd ..
+rm -rf Backend/public/frontend/frontend_build Backend/public/dashboard/dashboard_build
+cp -r frontend/build  Backend/public/frontend/frontend_build
+cp -r dashboard/build Backend/public/dashboard/dashboard_build
+```
 
 > 💡 **Sample data:** `Backend/index.js` contains commented-out `/addHoldings` and `/addPositions` routes with sample stock data. Uncomment them, open each URL once to fill the database, then comment them out again.
 
@@ -229,9 +242,9 @@ Open **http://localhost:3000**, create an account, and you will be redirected to
 
 ## 🧠 What I Learned
 
-- Structuring a **multi-app system** (two React clients and one API) and connecting them with **one shared login session**
+- Structuring a **multi-app system** (two React clients and one API) and serving them from **one Express server** with a shared login session
 - Building **secure authentication** with hashed passwords, JWTs, and `httpOnly` cookies instead of `localStorage`
-- Configuring **CORS with credentials** for requests between different origins
+- Handling **client-side routing** for two React apps under different paths (`/` and `/dashboard`)
 - Modelling financial data with **MongoDB and Mongoose**
 - Managing global state with the **React Context API** and protecting routes on the client
 - Visualising data with **Chart.js** (bar and doughnut charts)
@@ -243,8 +256,8 @@ Open **http://localhost:3000**, create an account, and you will be redirected to
 - [ ] Link holdings, positions, and orders to each logged-in user
 - [ ] Protect trading endpoints with the JWT middleware
 - [ ] Live market prices through a stock market API or WebSockets
-- [ ] Move API URLs into environment variables for deployment
-- [ ] Deploy (Vercel for the frontends, Render for the API, MongoDB Atlas for the database)
+- [x] Serve both apps from one server using relative API URLs
+- [ ] Deploy publicly (for example Render for the server, MongoDB Atlas for the database)
 - [ ] More unit and integration tests
 
 ---
